@@ -1,0 +1,23 @@
+# Teacher training: WRN-28-10 on CIFAR-100
+seed: 42
+
+data_root: ./data
+checkpoint_dir: ./checkpoints/teacher
+
+model:
+  depth: 28
+  widen_factor: 10
+  num_classes: 100
+  dropout: 0.3
+
+# Training
+epochs: 1
+batch_size: 128
+lr: 0.1
+momentum: 0.9
+weight_decay: 5.0e-4
+
+num_workers: 4
+eval_every: 1
+
+label_smoothing: 0.1

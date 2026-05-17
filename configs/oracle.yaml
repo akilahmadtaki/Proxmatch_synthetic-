@@ -1,0 +1,20 @@
+# Oracle posterior generation
+# T_i ~ LogNormal(loc, scale) per image, then q_i = Softmax(teacher_logits_i / T_i)
+
+seed: 7  # separate from teacher training seed
+
+teacher_checkpoint: ./checkpoints/teacher/teacher_best.pt
+data_root: ./data
+output_dir: ./outputs/oracle
+
+temperature:
+  distribution: lognormal
+  loc: 0.0     # mean of log(T_i)
+  scale: 0.5   # std of log(T_i)
+  # → median T_i = 1.0
+  # → ~10% of T_i in [0.55, 0.66]  (sharper oracle, "easier" images)
+  # → ~10% of T_i in [1.51, 1.81]  (softer oracle, "harder" images)
+
+batch_size: 512
+num_workers: 4
+

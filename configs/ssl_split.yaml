@@ -1,0 +1,11 @@
+# SSL split for the synthetic oracle experiment.
+# k = 4 labels per class × 100 classes = 400 labeled, 49,600 unlabeled.
+# This matches the standard "CIFAR-100 / 400 labels" benchmark in modern SSL papers
+# (FixMatch, FlexMatch, FreeMatch all report this setting).
+
+seed: 1337   # different from teacher (42) and oracle (7) seeds
+
+data_root: ./data
+output_path: ./outputs/ssl_split.npz
+
+labels_per_class: 25

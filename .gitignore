@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+
+# Data / artifacts
+data/
+checkpoints/
+outputs/
+*.npy
+*.pt
+*.pth
+
+# IDE
+.vscode/
+.idea/
+*.swp
+.DS_Store
